@@ -1,6 +1,6 @@
 const express = require('express');
 const { getLikedPhotos } = require('../Model/profileModel'); // Import the getLikedPhotos model function 
-const { authenticateToken } = require('../middleware/auth'); 
+const { authenticateToken } = require('../Middleware/auth');
 
 const router = express.Router();
 

@@ -1,6 +1,6 @@
 const express = require('express');
 const { likeStatus } = require('../Model/likePost');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const router = express.Router();
 
 // Get all liked posts for the current user

@@ -1,6 +1,6 @@
 const express = require('express');
 const { unlikePost } = require('../Model/likePost');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const router = express.Router();
 
 router.delete('/like/:post_id', authenticateToken, async (req, res) => {

@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 const { updateProfile, getProfileById } = require('../Model/profileModel');
 const upload = require('../Middleware/uploadMiddleware');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const fs = require('fs');
 const sharp = require('sharp');
 const FileType = require('file-type');
@@ -17,7 +17,7 @@ const deleteFile = (filePath) => {
 };
 
 // Update user profile (PATCH - Partial Update)
-router.patch('/profile', upload.single('profileAvatar'), authenticateToken, async (req, res) => {
+router.patch('/profile', authenticateToken, upload.single('profileAvatar'), async (req, res) => {
     let filePath = null; // Declare filePath variable outside try block
     try {
         const userId = req.user.userId; // Get userId from JWT

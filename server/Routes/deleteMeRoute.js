@@ -1,6 +1,6 @@
 const express = require('express');
 const { deleteUserData } = require('../Model/DeleteMeModel');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const router = express.Router();
 
 router.delete('/deleteAccount', authenticateToken, async (req, res) => {

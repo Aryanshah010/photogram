@@ -3,7 +3,7 @@ const upload = require('../Middleware/uploadMiddleware');
 const fs = require('fs');
 const sharp = require('sharp');
 const FileType = require('file-type');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const { createPost, getGenreById } = require('../Model/postModel');
 
 const router = express.Router();
@@ -17,8 +17,8 @@ const deleteFile = (filePath) => {
 
 router.post(
   '/post',
-  upload.single('image'),
   authenticateToken,
+  upload.single('image'),
   async (req, res) => {
     let filePath = null;
 
@@ -76,7 +76,7 @@ router.post(
         imagePath,
       });
 
-      res.status(201).json({ message: 'Post created successfully', postId: post.rows[0].id });
+      res.status(201).json({ message: 'Post created successfully', postId: post.rows[0].post_id });
     } catch (error) {
       console.error('Error:', error.message);
       res.status(400).json({ 

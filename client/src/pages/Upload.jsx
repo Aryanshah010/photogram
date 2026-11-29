@@ -88,18 +88,15 @@ function UploadPage() {
 
     try {
       const formData = new FormData();
-      const userId = localStorage.getItem('userId');
-      formData.append("userId", userId);
       formData.append("title", title);
       formData.append("description", description);
       formData.append("genre_id", selectedGenre);
       formData.append("location", location);
       formData.append("image", image);
 
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/post`, formData, {
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/post`, formData, {
         headers: {
-          'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
+          Authorization: `Bearer ${localStorage.getItem('authToken')}`,
         },
       });
 

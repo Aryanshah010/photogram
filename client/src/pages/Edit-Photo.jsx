@@ -108,12 +108,7 @@ function UpdatePhoto() {
       }
   
       // Send the update request
-      await axios.patch(`${import.meta.env.VITE_API_URL}/api/post/${post_id}`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-        },
-      });
+      await axios.patch(`${import.meta.env.VITE_API_URL}/api/post/${post_id}`, formData);
   
       alert('Photo updated successfully!');
       navigate(`/view-photo/${post_id}`);
@@ -132,12 +127,7 @@ function UpdatePhoto() {
     try {
       setLoading(true); // Set loading state
 
-        await axios.delete(`${import.meta.env.VITE_API_URL}/api/post/${post_id}`, {
-            headers: {
-                'Content-Type': 'multipart/form-data',
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-        });
+        await axios.delete(`${import.meta.env.VITE_API_URL}/api/post/${post_id}`);
 
         alert('photo deleted successfully!');
         navigate('/dashboard');

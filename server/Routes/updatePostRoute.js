@@ -1,6 +1,6 @@
 const express = require('express');
 const { updatePost, getPostById } = require('../Model/postModel');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const upload = require('../Middleware/uploadMiddleware');
 const path = require('path');
 const fs = require('fs');
@@ -16,7 +16,7 @@ const deleteFile = (filePath) => {
   };
 
 // Route to update a post
-router.patch('/post/:post_id',  upload.single('image'),authenticateToken, async (req, res) => {
+router.patch('/post/:post_id', authenticateToken, upload.single('image'), async (req, res) => {
     let filePath = null;
     try {
         const post_id = req.params.post_id;

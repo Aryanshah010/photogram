@@ -1,6 +1,6 @@
 const express = require('express');
 const  { getProfileById }=require('../Model/profileModel');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 
 const router = express.Router();
 

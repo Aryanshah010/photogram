@@ -1,6 +1,6 @@
 const express = require('express');
 const { getPostsByUser } = require('../Model/postModel');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken } = require('../Middleware/auth');
 const router = express.Router();
 
 router.get('/user-photos', authenticateToken, async (req, res) => {

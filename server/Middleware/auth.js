@@ -1,8 +1,8 @@
-const { verifyToken } = require('../utils/jwt');
+const { verifyToken } = require("../utils/jwt");
 
 function authenticateToken(req, res, next) {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
 
   if (!token) {
     return res.sendStatus(401); // Unauthorized

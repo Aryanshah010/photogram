@@ -22,17 +22,16 @@ const getLikedPhotos=require('./Routes/getLikedPhotos');
 
 
 const app = express();
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 app.use(cors({
-  origin: 'http://localhost:5173', // Frontend URL
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT','PATCH', 'DELETE','OPTIONS'], // Add all necessary methods
   credentials: true,
 }));
-
-app.use('/uploads', cors({
-  origin: 'http://localhost:5173', // Allow your frontend URL to access the uploads folder
-  methods: ['GET'],
-}), express.static(path.join(__dirname, 'uploads')));
 
 app.use(bodyparser.json());
 app.use(express.urlencoded({ extended: true })); // For handling form-data text fields
